@@ -1,6 +1,6 @@
 # Maintainer Requirements
 
-Before applying to become a maintainer for TheBakeliteProject (`kernel_samsung_mt6768`), make sure you meet the requirements below. These exist to ensure a consistent, stable, and well-maintained kernel for all supported Samsung MT6768 users.
+Before applying to become a maintainer for TheBakeliteProject, make sure you meet the requirements below. These exist to ensure a consistent, stable, and well-maintained kernel for all supported Samsung MT6768 users.
 
 The use of "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" is per the IETF standard defined in [RFC 2119](https://www.google.com/search?q=https%3A%2F%2Ftools.ietf.org%2Fhtml%2Frfc2119).
 
