@@ -1,0 +1,103 @@
+name: Bug Hunter & Tester Application
+description: Apply to join TheBakeliteProject as a Bug Hunter, Tester, or both for Samsung MT6768 devices.
+title: "[Application]: Bug Hunter / Tester - <Device>"
+labels: ["application", "testing", "bug-hunter", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Apply here to join **TheBakeliteProject** (`kernel_samsung_mt6768`) as a **Bug Hunter**, **Tester**, or **both**.
+
+        Please read `BUG_HUNTERS.md` before submitting. Incomplete submissions may be rejected without review.
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role(s) you are applying for
+      options:
+        - Bug Hunter
+        - Tester
+        - Both (Bug Hunter & Tester)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: devices
+    attributes:
+      label: Device(s) you own and can test on
+      description: Select all supported Samsung MT6768 devices you physically own.
+      options:
+        - label: Samsung Galaxy A22 (a22)
+        - label: Samsung Galaxy M32 (m32)
+        - label: Samsung Galaxy M22 (m22)
+        - label: Samsung Galaxy F22 (f22)
+    validations:
+      required: false
+
+  - type: input
+    id: other_device
+    attributes:
+      label: Other MT6768 device(s) (if applicable)
+      placeholder: "e.g., model and codename"
+    validations:
+      required: false
+
+  - type: input
+    id: rom_firmware
+    attributes:
+      label: Current ROM / Android version and firmware base
+      placeholder: "e.g., One UI 5.1 / AOSP 15, firmware base XXX"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: skills
+    attributes:
+      label: Skills / capabilities
+      description: Check what you are comfortable doing.
+      options:
+        - label: Capturing kernel logs (`dmesg`, `pstore`/`ramoops`, `last_kmsg`, `logcat`)
+        - label: Flashing test boot images / kernel zips safely
+        - label: Reproducing and isolating bugs cleanly (steps + root cause hints)
+        - label: Basic recovery from bootloops (Odin / TWRP / fastboot)
+        - label: Security / kernel vulnerability triage (for Bug Hunter applicants)
+
+  - type: textarea
+    id: experience
+    attributes:
+      label: Prior experience
+      description: Briefly describe any testing, bug hunting, or ROM/kernel community experience you have.
+      placeholder: "Links to previous reports, threads, or projects (optional)..."
+    validations:
+      required: false
+
+  - type: input
+    id: availability
+    attributes:
+      label: Availability
+      description: How often can you test new builds or verify bug fixes?
+      placeholder: "e.g., weekends / whenever a test build drops"
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: Telegram username (or preferred contact)
+      placeholder: "@username"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I physically own the device(s) I listed above and understand test builds may cause instability or bootloops.
+          required: true
+        - label: I will NOT publicly disclose unpatched security vulnerabilities or exploits before a fix is released.
+          required: true
+        - label: I will submit real, reproducible reports with logs (no spam or fabricated AI reports).
+          required: true
+        - label: I have read and agree to `BUG_HUNTERS.md`.
+          required: true

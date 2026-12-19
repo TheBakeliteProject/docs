@@ -1,0 +1,87 @@
+name: Tester Report
+description: Submit hardware boot and subsystem test results for a TheBakeliteProject kernel build.
+title: "[Test]: <Device> - <Build/Tag>"
+labels: ["testing", "tester-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to submit structured test results for a `kernel_samsung_mt6768` build on real hardware.
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device model and codename
+      options:
+        - Samsung Galaxy A22 (a22)
+        - Samsung Galaxy M32 (m32)
+        - Samsung Galaxy M22 (m22)
+        - Samsung Galaxy F22 (f22)
+        - Other MT6768 device (specify below)
+    validations:
+      required: true
+
+  - type: input
+    id: kernel_build
+    attributes:
+      label: Kernel build tested
+      description: Branch, commit hash, release tag, or build filename.
+      placeholder: "e.g., main @ abc1234 / test-20261218"
+    validations:
+      required: true
+
+  - type: input
+    id: rom_firmware
+    attributes:
+      label: Android / ROM version and stock firmware base
+      placeholder: "e.g., One UI 5.1 / AOSP 15, firmware base XXX"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: overall_result
+    attributes:
+      label: Overall test result
+      options:
+        - PASS (stable for daily use)
+        - PARTIAL (boots, minor issues)
+        - FAIL (bootloop, panic, or major breakage)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: subsystems
+    attributes:
+      label: Subsystems verified working
+      description: Check each subsystem you actually tested and confirmed working.
+      options:
+        - label: Boot to Android
+        - label: Display & brightness
+        - label: Touchscreen
+        - label: Wi-Fi
+        - label: Bluetooth
+        - label: RIL / Mobile data / Calls
+        - label: Audio (speaker, earpiece, mic, headset)
+        - label: Camera (photo/video)
+        - label: Charging & battery reporting
+        - label: Encryption / FBE
+        - label: SELinux Enforcing
+        - label: Sensors & fingerprint
+
+  - type: textarea
+    id: issues_notes
+    attributes:
+      label: Issues, regressions, or observations
+      description: List any broken/untested subsystems, battery/thermal notes, or differences compared to the previous build.
+      placeholder: "None / describe any issues found..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (required if PARTIAL or FAIL)
+      description: Attach or paste `dmesg`, `pstore`/`ramoops`, `last_kmsg`, or `logcat` if anything failed.
+      render: shell
+    validations:
+      required: false

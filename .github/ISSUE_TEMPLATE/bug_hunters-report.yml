@@ -1,0 +1,94 @@
+name: Bug Hunter Report
+description: Report a reproducible kernel bug, crash, panic, regression, or build failure on TheBakeliteProject.
+title: "[Bug]: <Device> - <Short Summary>"
+labels: ["bug", "bug-hunter", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read `BUG_HUNTERS.md` before submitting.
+
+        **Security notice:** Do **NOT** post unpatched security vulnerabilities, exploits, or PoC code in public Issues. Report security issues privately to the repository owner.
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device model and codename
+      options:
+        - Samsung Galaxy A22 (a22)
+        - Samsung Galaxy M32 (m32)
+        - Samsung Galaxy M22 (m22)
+        - Samsung Galaxy F22 (f22)
+        - Other MT6768 device (specify below)
+    validations:
+      required: true
+
+  - type: input
+    id: kernel_build
+    attributes:
+      label: Exact kernel build
+      description: Branch, commit hash, release tag, or build date.
+      placeholder: "e.g., main @ abc1234 / v1.2-20261218"
+    validations:
+      required: true
+
+  - type: input
+    id: rom_firmware
+    attributes:
+      label: Android / ROM version and stock firmware base
+      placeholder: "e.g., One UI 5.1 / AOSP 15, firmware base XXX"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Issue category / severity
+      options:
+        - Bootloop / Kernel Panic / Random Reboot
+        - Subsystem Regression (display, touch, Wi-Fi/BT, camera, audio, charging, RIL, encryption)
+        - Thermal / Battery / Performance Issue
+        - Build Failure / defconfig / DTS Error
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description (expected vs. actual)
+      description: Describe clearly what happened and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / evidence
+      description: Paste or attach relevant logs (`dmesg`, `pstore`/`ramoops`, `last_kmsg`, `logcat`, or build log). Reports without logs may be labeled `needs-info`.
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: This is NOT an unpatched security exploit or PoC disclosure.
+          required: true
+        - label: I tested on the latest supported build for this branch and ruled out unrelated modules/tweaks.
+          required: true
+        - label: I own the device or have explicit permission to test on it.
+          required: true
