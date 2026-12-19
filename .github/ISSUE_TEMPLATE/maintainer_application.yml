@@ -1,0 +1,118 @@
+name: Maintainer Application
+description: Apply to become an official maintainer for a Samsung MT6768 device on TheBakeliteProject.
+title: "[Application]: <Device Name> (<codename>)"
+labels: ["maintainer-application", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before applying, make sure you meet all requirements in `MAINTAINER_REQUIREMENTS.md`, `DEVICE_REQUIREMENTS.md`, and `AI_CODING_ASSISTANTS.md` (if applicable).
+
+        **Invalid or incomplete submissions will be rejected without review.**
+
+  - type: input
+    id: device_name
+    attributes:
+      label: Device name and codename
+      description: Full marketing name and exact codename of the Samsung MT6768 device you are applying for.
+      placeholder: "e.g., Samsung Galaxy A32 (a32)"
+    validations:
+      required: true
+
+  - type: input
+    id: defconfig
+    attributes:
+      label: Target defconfig / DTS
+      description: Exact defconfig and DTS/DTBO target used for this device.
+      placeholder: "e.g., a32_defconfig"
+    validations:
+      required: true
+
+  - type: textarea
+    id: kernel_source
+    attributes:
+      label: Public kernel source link
+      description: Link to the public GitHub/GitLab repository with actual sources, full commit history, and proper authorship (GPLv2).
+      placeholder: "https://github.com/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: maintained_projects
+    attributes:
+      label: Kernels or Android projects you maintain
+      description: List any kernels or related Android projects you maintain officially or unofficially.
+      placeholder: "- Project / device (official or unofficial)"
+    validations:
+      required: true
+
+  - type: input
+    id: experience
+    attributes:
+      label: Experience duration
+      description: How long have you been building and maintaining Linux/Android kernels?
+      placeholder: "e.g., 1.5 years"
+    validations:
+      required: true
+
+  - type: textarea
+    id: changes_patches
+    attributes:
+      label: Changes, backports, or patches applied
+      description: Summarize any changes applied on top of `kernel_samsung_mt6768`, if any.
+      placeholder: "N/A or bullet list of key commits/patches"
+    validations:
+      required: false
+
+  - type: textarea
+    id: exceptions
+    attributes:
+      label: Exceptions or special concerns
+      description: Note any hardware quirks, known issues, firmware requirements, or exceptions you are requesting.
+      placeholder: "None"
+    validations:
+      required: false
+
+  - type: input
+    id: contact
+    attributes:
+      label: Telegram username (or preferred contact)
+      placeholder: "@username"
+    validations:
+      required: true
+
+  - type: input
+    id: unofficial_thread
+    attributes:
+      label: Unofficial build post / thread (optional)
+      description: Link to your unofficial kernel build post (XDA, Telegram channel, or GitHub Releases), if available.
+      placeholder: "https://..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: test_notes
+    attributes:
+      label: Boot and test verification notes
+      description: Specify the device model, ROM/Android version used for testing, subsystems verified, and any known regressions.
+      placeholder: |
+        - Model:
+        - Android / ROM version:
+        - Verified subsystems (boot, Wi-Fi/BT, touch, charging, camera, audio, RIL):
+        - Known issues / regressions:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I own the device I am applying to maintain (no blind builds).
+          required: true
+        - label: My builds are boot-tested on real hardware and stable enough for daily use.
+          required: true
+        - label: My sources are public, GPLv2-compliant, and preserve original commit authorship.
+          required: true
+        - label: I have read and agree to `MAINTAINER_REQUIREMENTS.md` and `DEVICE_REQUIREMENTS.md`.
+          required: true
