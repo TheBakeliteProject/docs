@@ -1,4 +1,3 @@
-# theBakeliteProject - Docs for Bug Hunters/Testers
 
 ## Bug Hunters & Testers Guidelines
 
